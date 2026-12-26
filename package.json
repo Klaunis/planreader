@@ -1,0 +1,18 @@
+{
+  "name": "planreader",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0",
+    "pdfjs-dist": "^6.5.438",
+    "@fontsource/jost": "^5.3.1",
+    "ezpzfile-cad": "^0.1.0"
+  }
+}

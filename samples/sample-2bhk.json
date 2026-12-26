@@ -1,0 +1,13 @@
+{
+ "mpp_px": 120,
+ "overall": 10.63,
+ "rooms": {
+  "LIVING / DINING": 25.76,
+  "KITCHEN": 7.54,
+  "BALCONY": 6.38,
+  "BEDROOM 1": 12.92,
+  "TOILET": 6.12,
+  "TOILET 2": 6.4,
+  "BEDROOM 2": 12.8
+ }
+}
