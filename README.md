@@ -49,6 +49,8 @@ Interior work starts with a plan, but the plan usually arrives as a phone photo,
 - **Three tool sets:** home owner, designer, architect
 - **Says what to buy.** Pick the board, finish and ceiling, and the plan turns into sheets, boxes, slabs, bags of glue and litres of paint, with extra for cutting and full packs only. Type a supplier's minimum order and it shows how much you'd be left with. It warns when a material won't last near water
 - **Lists the work in order,** showing only the steps this home needs, so nothing gets broken open twice
+- **Fits who you are.** Home owner, designer and architect each get their own steps, from opening a plan to sending it out
+- **Works on a phone.** One finger moves around the plan, and a wall or piece moves only after you tap it. Undo is always in view
 - **Packs for different people:** family, client, contractor (with the rates left blank), builder or bank, or your own choice of pages
 - **Sends out** those packs as PDF, a drawing printed to true scale (1:50, 1:100 and so on), AutoCAD `.dxf`, `.glb` for Blender and 3ds Max, `.svg`, and large 3D pictures
 

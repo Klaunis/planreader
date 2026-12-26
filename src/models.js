@@ -19,14 +19,14 @@ export function skinOf(key) {
   const v = new THREE.DataTexture(d.data, d.width, d.height); v.colorSpace = THREE.SRGBColorSpace; v.flipY = false; v.magFilter = THREE.LinearFilter; v.minFilter = THREE.LinearMipmapLinearFilter; v.generateMipmaps = true; v.anisotropy = 4; v.needsUpdate = true; const r = { map: v, data: d }; if (m.skins.size > 7) { const [a, q] = m.skins.entries().next().value; q.map.dispose(); m.skins.delete(a); } m.skins.set(tint, r); return r;
 }
 // Which models make up a piece, and where. x and z start at the piece's back left corner, like the plain shapes.
-const chairs = (nx, ends, w, d) => { const e = ends ? 0.4 : 0.04, o = [], put = (x, z, r) => o.push({ m: "chair", x, z, w: 0.47, h: 0.84, d: 0.52, r }); for (let i = 0; i < nx; i++) { const x = e + ((w - 2 * e) / nx) * (i + 0.5); put(x, 0.27, 0); put(x, d - 0.27, 180); } if (ends) { put(0.27, d / 2, 90); put(w - 0.27, d / 2, 270); } return o; };
+export const chairs = (nx, ends, w, d) => { const e = ends ? 0.4 : 0.04, o = [], put = (x, z, r) => o.push({ m: "chair", x, z, w: 0.47, h: 0.84, d: 0.52, r }); for (let i = 0; i < nx; i++) { const x = e + ((w - 2 * e) / nx) * (i + 0.5); put(x, 0.27, 0); put(x, d - 0.27, 180); } if (ends) { put(0.27, d / 2, 270); put(w - 0.27, d / 2, 90); } return o; };
 export function layout(i) {
   if (!models.ready) return null; const { k, w, d, h } = i, base = LIB[k]?.[4] || h, tall = (m) => M[m].dim[1] * (h / base), one = (m, H) => [{ m, x: w / 2, z: d / 2, w, h: H, d, r: 0, main: true }];
   if (k === "single" && w > 1.45) return one("bed", tall("bed")); if (k === "bed" || k === "king" || k === "padB" || k === "single") return one(k, tall(k)); if (k === "sofa" || k === "sofaS" || k === "sofaL" || k === "arm" || k === "office") return one(k, tall(k));
   if (k === "robe" || k === "robeS" || k === "side" || k === "desk" || k === "book" || k === "table" || k === "roundT" || k === "lamp" || k === "pend") return one(k, h); if (k === "tv") return one("tv", h);
   if (k === "dress") return [...one("dresser", h), { m: "mirror", x: w / 2, y: h + 0.04, z: 0.03, w: Math.min(0.62, w * 0.6), h: 0.95, d: 0.03, r: 0 }];
   if (k === "dine" || k === "dine6") { const n = k === "dine6", e = n ? 0.4 : 0.04; return [{ m: "tableTop", x: w / 2, z: d / 2, w: w - 2 * e, h, d: d - 0.7, r: 0, main: true }, ...chairs(2, n, w, d)]; }
-  if (k === "dineR") { const o = [], c = (x, z, r) => o.push({ m: "chair", x, z, w: 0.47, h: 0.84, d: 0.52, r }); c(w / 2, 0.27, 0); c(w / 2, d - 0.27, 180); c(0.27, d / 2, 90); c(w - 0.27, d / 2, 270); return [{ m: "tableRound", x: w / 2, z: d / 2, w: w * 0.62, h, d: d * 0.62, r: 0, main: true }, ...o]; }
+  if (k === "dineR") { const o = [], c = (x, z, r) => o.push({ m: "chair", x, z, w: 0.47, h: 0.84, d: 0.52, r }); c(w / 2, 0.27, 0); c(w / 2, d - 0.27, 180); c(0.27, d / 2, 270); c(w - 0.27, d / 2, 90); return [{ m: "tableRound", x: w / 2, z: d / 2, w: w * 0.62, h, d: d * 0.62, r: 0, main: true }, ...o]; }
   if (k === "chair") return one("chair", 0.84 * (h / base)); return null;
 }
 // Parts of the plain shape a model doesn't include, such as the screen above a TV unit.
