@@ -1,0 +1,31 @@
+# What changed
+
+## 30 December 2026
+- The start page is a floor plan with real sizes, and copying a room from a photo or a sketch now has its own big room
+- Every page is drawn as rooms: tabs are doorways, steps are a staircase, sizes are dimension lines
+- Phones and tablets: tabs fit on one line, costs are easy to read, and nothing runs off the screen
+- One panorama becomes a 3D room with its windows, doors, curtains, furniture, pictures, lamps and colours
+- A numbered list next to the photo lets you fix or remove anything it got wrong
+- Furniture in a hand drawing or a printed plan is copied too
+- Drawings are read about four times faster
+- Room photos: corners are numbered, a corner seen twice can be marked as the same one, and each wall has its own length box
+- Room photos: an ordinary phone panorama works, even when it goes past a full turn
+- Hand drawings: the paper is cut out of the photo first, so the edge of the sheet is no longer read as a wall
+- Hand drawings: retrained on messy survey sketches with size lines, arrows and open rooms, and it looks at each drawing four times
+- Suggested walkthrough: stays in the middle of the floor, looks at the room instead of the doors, and turns slowly
+- Fixed: the suggested walk could slip through a thin wall
+- Fixed: the floor flickered in 3D when seen from far away
+- New: photo of a rough hand drawing becomes an editable plan
+- New: scan a home room by room, by aiming a phone at the corners or with a 360 photo
+- New: Studio tab for 3D artists, with a Blender scene, best angles, what changed, walkthrough, mood photo, missing info, clay to final and client approval
+- 23 Indian flats and builder floors to start from, 1 RK to 4 BHK
+- Prices for 16 Indian cities at three levels, with sources, and GST on its own line
+- Tiles, marble and wood are priced apart; cupboard prices follow the board and finish
+- Carpet, built-up and super built-up area, in sq ft and gaj
+- Change the size, shape and turn of each piece, and colour each part
+- Take colours from a photo, or add your own .glb model
+- Right-click or press and hold to add rooms, doors, windows and furniture
+- Click a room to go there in 3D
+- Fixed: a dining table could stand through a wall
+- Fixed: curtains went through beds near a window
+- Fixed: the camera went too close to walls

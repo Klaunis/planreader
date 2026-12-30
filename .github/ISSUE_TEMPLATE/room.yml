@@ -1,0 +1,20 @@
+name: A room photo came out wrong
+description: Corners, windows or furniture were wrong or missing
+body:
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What was wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: pic
+    attributes:
+      label: The photo, and a picture of the result
+      description: Issues are public. Attach it only if it is yours to share, and cover names, phone numbers and addresses first.
+    validations:
+      required: false
+  - type: input
+    id: dev
+    attributes:
+      label: Which phone took the photo?

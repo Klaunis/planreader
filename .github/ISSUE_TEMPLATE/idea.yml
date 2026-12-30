@@ -1,0 +1,13 @@
+name: An idea, or something confusing
+description: What you want next, or where you got stuck
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, or where did you get stuck?
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: What do you do? (home owner, designer, 3D artist, architect, student)
