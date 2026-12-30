@@ -182,3 +182,5 @@ header nav{grid-template-columns:repeat(5,auto);gap:0}header nav button{padding:
 @media(max-width:1100px){.house2.area{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1100px) and (min-width:761px){.r-scan>canvas{width:min(48%,380px);height:auto}.r-scan p{max-width:27ch}}
 .mini svg{width:100%!important;height:auto!important}.fb{margin:12px 0 0;text-align:right;color:var(--grey)}.fb a{color:#a31a4a}.hall h2{max-width:12ch}@media(max-width:760px){.fb{text-align:left;padding:0 6px 10px}.fb a{display:inline-block;padding:4px 0}}
+/* Labels and headings are part of the drawing, so dragging over them doesn't turn them blue. Figures, messages and anything typed can still be copied. */
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}input,textarea,select,table,.big,.lakh,.lgd,.err,.warn,.src,.order,.tb dd,.say,#print{-webkit-user-select:text;user-select:text}canvas,img,svg{-webkit-user-drag:none}
