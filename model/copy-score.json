@@ -1,0 +1,23 @@
+{
+ "panoramas": 20,
+ "things": 131,
+ "found_percent": 68,
+ "wrong_extras_per_room": 1.4,
+ "kinds": {
+  "cupboard": "13 of 22, 2 extra",
+  "chair": "14 of 18, 5 extra",
+  "window": "14 of 18, 2 extra",
+  "table": "10 of 15, 5 extra",
+  "door": "9 of 14, 1 extra",
+  "painting": "8 of 11, 3 extra",
+  "sofa": "8 of 10, 0 extra",
+  "plant": "6 of 6, 0 extra",
+  "counter": "2 of 4, 3 extra",
+  "fridge": "0 of 3, 1 extra",
+  "tv": "2 of 3, 3 extra",
+  "rug": "1 of 3, 1 extra",
+  "stove": "1 of 2, 0 extra",
+  "sink": "1 of 1, 0 extra",
+  "mirror": "0 of 1, 2 extra"
+ }
+}

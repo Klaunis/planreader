@@ -26,10 +26,19 @@ Interior work starts with a plan, but the plan usually arrives as a phone photo,
 - **Reads coloured drawings.** Offices give each kind of line its own colour, so it finds the wall colour and reads by that when the first look falls short
 - **Uses what the CAD file knows:** true size, wall and door layers, and the room names written on the plan
 - **Edits like a design tool.** Drag a wall and the rooms on both sides follow. Type a room's size and the wall moves. Doors, windows, sliding glass, passages, notes and measurements
-- **Starts from nothing, or from a real home.** 222 real layouts are built in, sorted by bedrooms and area
+- **Reads a photo of a hand drawing.** Pen or pencil, on plain, ruled or graph paper. It straightens the walls and lines them up, and the result is a normal plan you can edit
+- **Copies a room from one panorama.** It marks the windows, doors and open sides, hangs the curtains in their own colour, and puts the furniture, TV, pictures, lamps and rug where they stand, in the colours of the photo. Pictures on the wall keep their real image. A numbered list next to the photo lets you untick or change anything it got wrong. You start in 3D on the spot where the photo was taken
+- **Copies the furniture from a drawing too,** by hand or printed: beds, sofas, dining sets, wardrobes, stairs, kitchen and bathroom fittings become real pieces in their places
+- **Scans a real home, room by room.** On a phone, stand in the middle of a room, aim at each floor corner and tap, then tap both sides of each door and window. Or give it a panorama from the middle of the room. It numbers the corners it finds, darkens the part where the photo starts repeating, and you pull the numbers right. Each wall has a letter, so you type a real length on the wall you measured. Rooms are joined at their doors into one rough plan
+- **Starts from an Indian home.** 23 flats and builder floors, from 1 RK to 4 BHK with a servant room, with pooja, utility and wash areas. 222 more layouts from an open collection are one click away
+- **Speaks the way Indian homes are sold:** BHK, feet and inches, sq ft and gaj, lakh and crore, carpet, built-up and super built-up area with loading
+- **Right-click anywhere** (press and hold on a phone) to add a room, door, window or piece of furniture right there
+- **Click a room and the 3D goes there.** While walking, click the floor to move, or pick a room from the bar
 - **Feature walls in one click:** a glowing panel and wall lights behind each bed, slatted wood and a hidden ceiling glow behind each TV, only where the wall has room
 - **Several floors**, copied upstairs with one click
-- **59 pieces of furniture and lights at real sizes** that stick to walls. 24 of them use 3D models of real products, packed into about 0.7 MB
+- **Every piece is yours to change:** size, shape, turn, height off the floor, and the colour of each part, so a chair's seat and legs can differ. Common Indian sizes are one click
+- **Match a piece from a photo.** You say what it is and how big, and the app takes the colours from your photo. It doesn't copy the shape. For an exact piece, add your own `.glb` model
+- **66 pieces of furniture and lights at real sizes** that stick to walls. 24 of them use 3D models of real products, packed into about 0.7 MB
 - **Overlap furniture freely.** In 3D the smaller piece stands on the bigger one, or tucks underneath if it fits. Nothing ends up inside anything else
 - **Furnishes every room** with a small model that learned from 10,000 furnished homes, plus hard rules: no blocked door, room to open the wardrobe, a clear way through. A piece that can't meet them is left out, and it tells you. Pieces you placed yourself stay put
 - **Lights every room** by the lumen sum designers use, then shows the home at night. All lamps are worked out into one small picture, so 100 lights cost no more to draw than one
@@ -44,8 +53,10 @@ Interior work starts with a plan, but the plan usually arrives as a phone photo,
 - **Seven complete looks** for floors, walls and furniture, changed in one click
 - **Learns your taste.** It counts the pieces, sizes and colours you choose, on your device only, and uses them when it furnishes the next room
 - **For 3D artists:** saved camera views that survive design changes, lens control, plain white model, 3840-wide pictures and 360° panoramas
+- **A Studio tab for 3D artists,** with eight tools: what the drawing doesn't tell you, what changed in a revised drawing, colours from a mood photo, camera spots for every room, a suggested walkthrough that keeps to open floor and turns the camera to the best view, a ready Blender scene with real openings and hinged doors, a clay to final reel, and an approval page where clients comment without an account
 - **For clients and families:** one file that opens in a phone browser, so they can walk around the home
-- **Costs, carpet area and a shopping list** in full boxes and litres, with your own rates, and a list of the costs people forget
+- **Indian prices for 16 cities and smaller towns, at three levels,** with links to where they came from and the date they were checked. Tiles, marble and wood are priced apart, and cupboards follow the board and finish you pick. Type a real quote over any of them. GST is shown on its own line
+- **Costs, carpet area and a shopping list** in full boxes and litres, and a list of the costs people forget
 - **Three tool sets:** home owner, designer, architect
 - **Says what to buy.** Pick the board, finish and ceiling, and the plan turns into sheets, boxes, slabs, bags of glue and litres of paint, with extra for cutting and full packs only. Type a supplier's minimum order and it shows how much you'd be left with. It warns when a material won't last near water
 - **Lists the work in order,** showing only the steps this home needs, so nothing gets broken open twice
@@ -55,21 +66,29 @@ Interior work starts with a plan, but the plan usually arrives as a phone photo,
 - **Sends out** those packs as PDF, a drawing printed to true scale (1:50, 1:100 and so on), AutoCAD `.dxf`, `.glb` for Blender and 3ds Max, `.svg`, and large 3D pictures
 
 ## Made for slow computers
-The model is under 0.5 MB and runs in plain JavaScript. The 3D view draws only when something changes, joins all walls into a few shapes, and lowers its own quality when a computer struggles. With no graphics card at all, a furnished four-bedroom home still drew in about 15 to 65 thousandths of a second a frame in testing.
+The plan reader is under 0.5 MB and runs in plain JavaScript. So do the ones for hand drawings (0.4 MB), drawn furniture (0.4 MB), room corners (0.7 MB) and things in a room (3.2 MB). The 3D view draws only when something changes, joins all walls into a few shapes, and lowers its own quality when a computer struggles. With no graphics card at all, a furnished four-bedroom home still drew in about 15 to 65 thousandths of a second a frame in testing.
 
 ## How good is the reading?
 Measured through the whole app, from picture to editable walls, on plans the model never trained on. Most are deliberately hard: office working drawings, coloured CAD sheets full of joinery, pale plans under electrical notes, crooked scans:
 
-| Test | 150 real South Asian layouts | 150 real European homes | 150 invented layouts |
-|---|---|---|---|
-| Rooms found with the right shape | 74.6% | 64.3% | 71.9% |
-| Plans with every room right | 29.3% | 18% | 47.3% |
-| Typical error in a room's area | 1.3% | 1.5% | 1.6% |
-| Typical error in total area | 0.6% | 1.4% | 1.4% |
+| Test | 150 Indian homes | 150 real South Asian layouts | 150 real European homes | 150 invented layouts |
+|---|---|---|---|---|
+| Rooms found with the right shape | 70.4% | 74.6% | 64.1% | 74.1% |
+| Plans with every room right | 35.3% | 30.7% | 15.3% | 49.3% |
+| Typical error in a room's area | 1.6% | 1.3% | 1.5% | 1.5% |
+| Typical error in total area | 2.7% | 0.7% | 1.3% | 1.2% |
 
 **Read this with care.** The real layouts come from the ResPlan and Swiss Dwellings collections, but the drawings of them were made by `training/plangen.py` in many styles, because the original pictures aren't in the collection. So this measures real homes in made-up drawing styles. I also looked at seven real British and American plan pictures. Most walls came out well. A plain gap in a wall is read as an open passage, so open-plan homes can be split into more rooms than they have. Mistakes remain around bay windows, built-in cupboards and solid chimney blocks, and all of them can be fixed by dragging.
 
-Adding the European homes and the harder drawing styles to the training lifted rooms found on this same test from 71.9% to 74.6% on South Asian layouts, 58.8% to 64.3% on European homes and 70.1% to 71.9% on invented ones. European homes stay the hardest, because many open into each other without doors.
+The Indian homes in this test are stretched and mirrored versions of two layouts kept out of training, so they are the least varied column. Training on the other nine Indian layouts lifted rooms found there from 65.2% to 70.4%, and homes with every room right from 22.7% to 35.3%. European homes stay the hardest, because many open into each other without doors.
+
+**Hand drawings.** On 242 drawings of homes it never saw, it found 81% of rooms with the right shape and got every room right in 31.4%. The reader for printed plans, on the first 40 of them, found 39%. Straightening keeps 97.8% of the rooms. Rooms change shape when they're squared up, so against the crooked original outline 59.6% still match. The drawings are made by `training/rough.py` from real layouts, with wobble, slips, shadows and paper lines. On 60 messier ones, with hollow walls, size lines, arrows and scribbles, it found 55.4% of rooms. Only two photos of real sketches were tried. A small flat came out with its outer walls and both rooms right, plus one false strip. A busy survey sketch of an open home came out with most of its walls in place, but it needed a few gaps closed by hand.
+
+**Room scan.** With the aim off by about half a degree, all 123 rooms in 11 homes came out within 10% of their true area, and every home joined up correctly. That is a calculation, not a phone test. From a 360° photo alone, before anyone corrects a corner: on 150 made-up rooms the area was typically 6.6% off, and on 8 real photos of about five rooms, corners marked by hand, 17.5% off. Ordinary phone panoramas, which show little floor, are harder: on 48 cut from those real photos it found 70% of corners and got every corner in only 31%. Pulling the numbered corners to the right place is part of the job. Once they are right, being one degree off in a corner changes the room's proportions by under 1%. So the photo gives a starting shape, not a measurement.
+
+**Copying a room from a photo.** The small reader learned from ADE20K photos and from the answers of a much larger model (EoMT). On 20 panoramas it never saw, it found 68% of the things the larger model found, with 1.4 wrong extras per room. That compares it with the larger model, not with a person's list. Where things stand comes from the room's shape and the height of the camera, so an item partly hidden can be off by half a metre. AC units and ceiling details are not copied.
+
+**Furniture from drawings.** On 60 made-up drawings, 71% of 1284 pieces were found in the right place, with 3.9 wrong extras per home. Beds, dining sets and side tables do best. Toilets, basins and showers are the ones it mixes up most.
 
 **These scores are for the model alone, on plain pictures.** With a CAD file or a PDF the app also uses wall colour, layers and room names, which this test does not measure.
 
@@ -87,7 +106,7 @@ npm test
 npm run build
 ```
 
-Retrain the model: `pip install numpy opencv-python torch shapely`, follow the notes at the top of `training/resplan.py` and `training/swiss.py`, then `cd training && python train.py 100 && python export.py`. It takes under two hours on two CPU cores.
+Retrain the model: `pip install numpy opencv-python torch shapely`, follow the notes at the top of `training/resplan.py` and `training/swiss.py`, run `node indian.mjs && python3 indian.py` there, then `cd training && python train.py 100 && python export.py`. It takes under two hours on two CPU cores.
 
 ## Limits
 - CAD files: 3D-only files, password-protected files and very old packed DWF files don't open. Drawings with everything on one layer are read like a picture. Big halls and factories come out badly, because the reader learned from homes.
@@ -102,7 +121,10 @@ Retrain the model: `pip install numpy opencv-python torch shapely`, follow the n
 - When a PDF or picture has no true size, the app may use sizes written on it and can get them wrong. Measure one wall first.
 - Walls are straight. There are no curved walls or sloping roofs yet.
 - Sun times ignore neighbouring buildings and your clock's time zone.
-- The rates are examples, not market prices.
+- The rates are middle prices with sources, not quotations. Two of them are estimates and are marked so.
+- Handwritten sizes and names on a sketch aren't read. Drawings with furniture pressed against walls can gain a false wall. Measure one wall to set the size.
+- A room scan is a rough plan. Its size comes from the height you hold the phone at, so measure that, then set one real wall. Aiming at corners uses the phone's tilt and was tested with simulated sensors, not on real phones. It needs the https page. Round rooms, slanting walls and split levels aren't supported.
+- Corners found in a 360° photo often need correcting, most of all in big halls and rooms open to each other.
 
 ## Help wanted
 Open plan collections from more countries, real plan pictures you have the right to share, curved walls, and reading room names from photos.
@@ -115,6 +137,8 @@ Furniture placement was learned from ProcTHOR-10K by Deitke and others (Apache 2
 Swiss Dwellings by Archilyse AG, licensed CC BY 4.0, https://zenodo.org/records/7788422, gave the European homes. They were turned square to the page, thinned out and redrawn in many styles.
 
 Real layouts for training and for the start screen come from ResPlan by Mohamed Abouagour and Eleftherios Garyfallidis, licensed CC BY 4.0, https://github.com/m-agour/ResPlan. They were converted to metres, filtered, and redrawn as editable walls. If the collection removes a plan, please open an issue and it will be removed here too.
+
+The reader for room photos starts from Google's DeepLabV3+ MobileNetEdgeTPUV2-XS (Apache 2.0) and was trained further on ADE20K (BSD 3-Clause annotations, https://groups.csail.mit.edu/vision/datasets/ADE20K/) and on panoramas labelled by EoMT (MIT, tue-mps/ade20k_semantic_eomt_large_512). Hand drawings were made from the ResPlan and Indian layouts with handwriting fonts under the Open Font License. The room-photo model learned from rooms drawn by this app and from photos in open-hdri-1k (CC0, https://huggingface.co/datasets/leodriesch/open-hdri-1k), which it labelled itself. A sketch from hfrun/floorplan-sketch-to-dxf-samples (CC BY) was used only to test. None of those pictures or fonts are in this folder.
 
 The light, realistic pictures and design rules are physics and hand-written rules, not learned from images or videos.
 

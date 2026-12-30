@@ -1,0 +1,16 @@
+{
+ "real": {
+  "photos": 8,
+  "good_shape_percent": 50,
+  "middle_overlap_percent": 80,
+  "middle_area_error_percent": 17.5,
+  "seconds": 1.2
+ },
+ "made": {
+  "photos": 150,
+  "good_shape_percent": 93,
+  "middle_overlap_percent": 92,
+  "middle_area_error_percent": 6.6,
+  "seconds": 1.2
+ }
+}

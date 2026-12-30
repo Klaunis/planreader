@@ -1,0 +1,28 @@
+{
+ "drawings": 242,
+ "traced": {
+  "rooms_found_percent": 81,
+  "every_room_right_percent": 31.4,
+  "extra_rooms_per_plan": 0.16
+ },
+ "neat": {
+  "rooms_found_percent": 59.6,
+  "every_room_right_percent": 13.2,
+  "extra_rooms_per_plan": 0.16
+ },
+ "rooms_kept_when_straightened_percent": 97.8,
+ "messy": {
+  "drawings": 60,
+  "traced": {
+   "rooms_found_percent": 55.4,
+   "every_room_right_percent": 13.3,
+   "extra_rooms_per_plan": 0.62
+  },
+  "neat": {
+   "rooms_found_percent": 45.5,
+   "every_room_right_percent": 15,
+   "extra_rooms_per_plan": 0.67
+  },
+  "rooms_kept_when_straightened_percent": 96.7
+ }
+}

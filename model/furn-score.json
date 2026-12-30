@@ -1,0 +1,22 @@
+{
+ "drawings": 60,
+ "pieces": 1284,
+ "found_percent": 71,
+ "wrong_extras_per_home": 3.9,
+ "kinds": {
+  "table": "203 of 271, 33 extra",
+  "robe": "101 of 160, 21 extra",
+  "desk": "81 of 130, 20 extra",
+  "bed": "110 of 118, 18 extra",
+  "basin": "62 of 106, 24 extra",
+  "wc": "71 of 100, 23 extra",
+  "shower": "44 of 83, 24 extra",
+  "chair": "54 of 74, 3 extra",
+  "dine": "42 of 48, 6 extra",
+  "sofa": "35 of 47, 8 extra",
+  "counter": "39 of 45, 19 extra",
+  "fridge": "32 of 44, 22 extra",
+  "tv": "30 of 44, 13 extra",
+  "stairs": "11 of 14, 1 extra"
+ }
+}

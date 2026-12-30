@@ -1,0 +1,9 @@
+{"about":"Corners marked by hand on real photographs that training never used. x, y are positions in a 1024 x 512 picture of the floor corner. Photos: open-hdri-1k (CC0).","rooms":{
+"small_empty_room_1":[[37,323],[77,329],[77,347],[200,337],[503,355],[731,348]],
+"small_empty_room_2":[[22,340],[200,339],[537,332],[711,338]],
+"small_empty_room_3":[[32,330],[77,335],[77,353],[205,339],[499,345],[705,345]],
+"small_empty_room_4":[[20,337],[193,335],[527,337],[707,337]],
+"marry_hall":[[247,307],[437,300],[757,307],[925,308]],
+"old_room":[[237,300],[479,297],[739,302]],
+"bedroom_09974b28":[[165,361],[375,352],[667,361],[892,367]],
+"unfinished_office":[[20,340],[183,337],[523,345],[711,345]]}}

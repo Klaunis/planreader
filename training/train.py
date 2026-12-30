@@ -19,12 +19,12 @@ REAL = {}
 def real(split):
     """Both open collections, kept apart so each gets a fair share."""
     if not REAL:
-        for f in ("resplan.pkl", "swiss.pkl"):
+        for f in ("resplan.pkl", "swiss.pkl", "indian.pkl"):
             if os.path.exists(f):
                 d = {}
                 for p in pickle.load(open(f, "rb")): d.setdefault(p["split"], []).append(p)
                 REAL[f] = d
-    return [d[split] for d in REAL.values() if d.get(split)]
+    return [d[split] for f, d in REAL.items() if d.get(split) for _ in range(2 if f == "indian.pkl" and split == "train" else 1)]      # Indian homes count twice
 
 
 def batch(rng, n=BATCH, split="train", share=.72):

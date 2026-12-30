@@ -1,8 +1,8 @@
 // Ceiling lights. How many a room needs comes from the usual lumen sum: brightness wanted x floor area,
 // divided by what one 7 watt LED gives and the share of it that reaches the room.
 import { uid } from "./doc.js"; import { mount } from "./lib.js";
-const LUX = { "Living room": 150, Bedroom: 110, Kitchen: 260, Toilet: 180, Study: 300, Dining: 170, Passage: 90, Balcony: 60, Pooja: 150, Store: 90, Other: 120 }, LM = 620, SHARE = 0.55;
-export const LAMPS = /^(down|pend)$/, HANGS = /^(down|pend|art|slat|halo|scon|strip)$/, GLOW = /^(down|pend|lamp|halo|scon|strip)$/;
+const LUX = { "Living room": 150, Bedroom: 110, Kitchen: 260, Toilet: 180, Study: 300, Dining: 170, Passage: 90, Balcony: 60, Pooja: 150, Store: 90, Utility: 150, "Servant room": 110, Stairs: 100, Parking: 60, "Open shaft": 20, Other: 120 }, LM = 620, SHARE = 0.55;
+export const LAMPS = /^(down|pend)$/, HANGS = /^(down|pend|fan|art|tvw|mirr|slat|halo|scon|strip)$/, GLOW = /^(down|pend|lamp|halo|scon|strip)$/;
 export function lightRoom(f, A, r) {
   const own = (x, y) => A.room(x, y) === r.k, inside = (x, y, e = 0.28) => own(x, y) && own(x + e, y) && own(x - e, y) && own(x, y + e) && own(x, y - e), out = [], tables = f.items.filter((i) => /^dine/.test(i.k) && own(i.x, i.y)), put = (k, x, y, w, h) => out.push({ id: uid(), k, x, y, r: 0, w, d: w, h });
   for (const t of tables) put("pend", t.x, t.y, 0.42, 1.05); let n = Math.max(1, Math.round(((LUX[r.type] || 120) * r.area) / (LM * SHARE)) - tables.length * 2); const [x0, y0, x1, y1] = r.box, w = x1 - x0, h = y1 - y0; n = Math.min(40, Math.round((n * w * h) / Math.max(r.area, w * h * 0.4))); const c = Math.max(1, Math.round(Math.sqrt((n * w) / h))), q = Math.max(1, Math.round(n / c));
@@ -44,11 +44,11 @@ export function feature(f, A) {
   f.items = f.items.filter((i) => !i.feat); const W = Object.fromEntries(f.walls.map((w) => [w.id, w])), add = []; let n = 0;
   for (const q of f.items.filter((i) => /^(bed|king|padB|tv)$/.test(i.k))) {
     const a = ((q.r || 0) * Math.PI) / 180, ux = Math.cos(a), uy = Math.sin(a), fx = -uy, fy = ux; let bx = q.x - (fx * q.d) / 2, by = q.y - (fy * q.d) / 2; const rm = A.room(bx + fx * 0.12, by + fy * 0.12); if (!(rm > 0)) continue;
-    let g = 0; while (g < 0.3 && A.room(bx - fx * (g + 0.01), by - fy * (g + 0.01)) === rm) g += 0.01; if (g >= 0.3) continue; bx -= fx * g; by -= fy * g;
+    let g = 0; while (g < 0.3 && A.room(bx - fx * (g + 0.01), by - fy * (g + 0.01)) === rm) g += 0.01; if (g >= 0.3) continue; const wide = g; bx -= fx * g; by -= fy * g;
     const holes = f.ops.map((o) => { const w = W[o.w]; if (!w) return null; const l = Math.hypot(w.x2 - w.x1, w.y2 - w.y1) || 1, x = w.x1 + ((w.x2 - w.x1) * o.at) / l, y = w.y1 + ((w.y2 - w.y1) * o.at) / l; return [x, y, o.len / 2, Math.abs(((w.x2 - w.x1) * ux + (w.y2 - w.y1) * uy) / l)]; }).filter((h) => h && Math.abs((h[0] - bx) * fx + (h[1] - by) * fy) < 0.45);
     const free = (t) => { const x = bx + ux * t, y = by + uy * t; if (A.room(x + fx * 0.12, y + fy * 0.12) !== rm || A.room(x - fx * 0.06, y - fy * 0.06) === rm) return false; if (holes.some((h) => Math.abs((h[0] - bx) * ux + (h[1] - by) * uy - t) < (h[3] > 0.5 ? h[2] : 0.1) + 0.08)) return false; return !f.items.some((i) => i !== q && i.h > 1.2 && !HANGS.test(i.k) && Math.hypot(i.x - x, i.y - y) < Math.max(i.w, i.d) / 2 + 0.05); };
     let half = 0; while (half < 2.2 && free(half + 0.05) && free(-half - 0.05)) half += 0.05; const put = (k, t, w, d, h, c) => add.push({ id: uid(), k, x: bx + ux * t + fx * (d / 2 + 0.004), y: by + uy * t + fy * (d / 2 + 0.004), r: q.r || 0, w, d, h, ...(c ? { c } : {}), feat: true }), top = f.h - 0.12;
-    if (q.k === "tv") { const w = Math.min(half * 2 - 0.1, q.w + 1.1); if (w < 1.3) continue; put("slat", 0, w, 0.05, top - 0.14); put("strip", 0, w, 0.14, 0.14); }
+    if (q.k === "tv") { const w = Math.min(half * 2 - 0.1, q.w + 1.1); if (w < 1.3) continue; const on = Math.max(0, 0.065 - wide); q.x += fx * on; q.y += fy * on; put("slat", 0, w, 0.05, top - 0.14); put("strip", 0, w, 0.14, 0.14); }
     else { const w = Math.min(half * 2 - 0.1, q.w + 0.5); if (w < q.w - 0.1) continue; put("halo", 0, w, 0.07, Math.min(2.2, top)); if (half > w / 2 + 0.3) for (const t of [-1, 1]) put("scon", t * (w / 2 + 0.22), 0.1, 0.1, 0.34); }
     f.items = f.items.filter((i) => !(i.k === "art" && !i.mine && Math.hypot(i.x - bx, i.y - by) < 0.8)); n++;
   }

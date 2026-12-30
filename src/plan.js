@@ -51,7 +51,9 @@ export function walls(L, ww, detail) {
 }
 // First guess of the scale: an ordinary inside door is about 0.85 m wide.
 export function guessScale(ops) { const d = ops.filter((o) => o.cls === 2).map((o) => o.len).sort((a, b) => a - b); return d.length ? 0.85 / d[d.length >> 1] : 0.022; }
-export const TYPES = ["Living room", "Bedroom", "Kitchen", "Toilet", "Balcony", "Passage", "Dining", "Study", "Pooja", "Store", "Other"];
+export const TYPES = ["Living room", "Bedroom", "Kitchen", "Toilet", "Balcony", "Passage", "Dining", "Study", "Pooja", "Store", "Utility", "Servant room", "Stairs", "Parking", "Open shaft", "Other"];
+// Places outside the living space: not carpet area, no ceiling work, no skirting.
+export const OUTER = /^(Balcony|Parking|Open shaft)$/;
 export function analyse(L, mpp, look = () => null) {
   const ww = wallWidth(L), R = rooms(L, Math.max(2, Math.round(ww * 0.45))), ops = openings(L, ww); const m = mpp || guessScale(ops);
   const list = R.list.map((r) => { const w = (r.x1 - r.x0 + 1) * m, h = (r.y1 - r.y0 + 1) * m; return { ...r, w, h, area: r.n * m * m, perim: r.edge * m * 0.98, key: `${Math.round(r.cx / 14)},${Math.round(r.cy / 14)}` }; }).filter((r) => r.area > 0.6).sort((a, b) => b.area - a.area);
@@ -60,18 +62,23 @@ export function analyse(L, mpp, look = () => null) {
   const d = new Int16Array(N * N).fill(-1); let q = []; for (let i = 0; i < d.length; i++) if (R.own[i] === -1) { d[i] = 0; q.push(i); } const ext = new Uint8Array(N * N); let t = 0; const outer = [];
   while (q.length && t < 40) { t++; const nx = []; for (const p of q) for (const j of [p - 1, p + 1, p - N, p + N]) if (j >= 0 && j < d.length && d[j] < 0 && R.own[j] <= 0) { d[j] = t; nx.push(j); } q = nx; if (q.length) outer.push(q.length); }
   const cut = Math.max(2, outerThickness(L, R.own, ww)); let inner = 0; for (let i = 0; i < d.length; i++) if (R.own[i] === 0 && (d[i] < 0 || d[i] > cut)) inner++;
-  const floor = list.reduce((s, r) => s + r.area, 0), balcony = list.filter((r) => r.type === "Balcony").reduce((s, r) => s + r.area, 0);
+  const floor = list.reduce((s, r) => s + r.area, 0), balcony = list.filter((r) => OUTER.test(r.type)).reduce((s, r) => s + r.area, 0);
   for (const o of ops) { const px = o.vert ? [[o.x0 - 3, (o.y0 + o.y1) >> 1], [o.x1 + 2, (o.y0 + o.y1) >> 1]] : [[(o.x0 + o.x1) >> 1, o.y0 - 3], [(o.x0 + o.x1) >> 1, o.y1 + 2]]; o.between = px.map(([x, y]) => { for (let e = 0; e < ww + 3; e++) { const v = R.own[Math.max(0, Math.min(N - 1, y + (o.vert ? 0 : y < o.y0 ? -e : e))) * N + Math.max(0, Math.min(N - 1, x + (o.vert ? (x < o.x0 ? -e : e) : 0)))]; if (v) return v; } return 0; }); o.m = o.len * m; }
   return { mpp: m, ww, own: R.own, rooms: list, ops, floor, balcony, innerWalls: inner * m * m, carpet: floor - balcony + inner * m * m };
 }
 function outerThickness(L, own, ww) { const a = []; for (let y = 4; y < N - 4; y += 3) { for (const [s, e, d] of [[0, N, 1], [N - 1, -1, -1]]) { let x = s; while (x !== e && own[y * N + x] === -1) x += d; let n = 0; while (x !== e && own[y * N + x] === 0 && n < 60) { x += d; n++; } if (n > 1 && n < ww * 4) a.push(n); } } a.sort((x, y) => x - y); return a.length ? Math.round(a[a.length >> 1] * 1.12) : ww; }
 
 // ---------- quantities ----------
-export const RATES = { floor: ["Floor tiles with laying", 130, "sq ft"], wet: ["Bathroom floor and wall tiles", 140, "sq ft"], paint: ["Wall paint", 26, "sq ft"], ceil: ["False ceiling with paint", 115, "sq ft"], skirt: ["Skirting", 60, "ft"], door: ["Doors with frame and lock", 14000, "nos"], window: ["Windows", 750, "sq ft"], robe: ["Wardrobes", 1500, "sq ft"], counter: ["Kitchen counter and cabinets", 3200, "ft"], bath: ["Bathroom fittings, per bathroom", 35000, "nos"], light: ["Ceiling lights with wiring", 950, "nos"] };
+// What each job is called and how it's counted. Prices come from rates.js, by city and by level.
+export const RATES = { floor: ["Tile floor with laying", 130, "sq ft"], marble: ["Marble floor with laying and polish", 250, "sq ft"], wood: ["Wood floor with laying", 260, "sq ft"], soft: ["Carpet or cement floor", 100, "sq ft"], wet: ["Bathroom floor and wall tiles", 140, "sq ft"], paint: ["Wall paint", 26, "sq ft"], ceil: ["False ceiling with paint", 115, "sq ft"], skirt: ["Skirting", 60, "ft"], door: ["Doors with frame and lock", 14000, "nos"], window: ["Windows", 750, "sq ft"], robe: ["Wardrobes", 1500, "sq ft"], counter: ["Kitchen, base and wall units", 12000, "ft"], base: ["Kitchen, base units only", 7500, "ft"], bath: ["Bathroom fittings, per bathroom", 35000, "nos"], light: ["Ceiling lights with wiring", 950, "nos"] };
+// Which price a floor finish goes with.
+export const floorJob = (k) => (k === "marble" ? "marble" : /oak|walnut|herring/.test(k || "") ? "wood" : /carpet|concrete|grass/.test(k || "") ? "soft" : "floor");
 export function quantities(A, fur, H = 2.9, waste = 8) {
   const q = Object.fromEntries(Object.keys(RATES).map((k) => [k, 0])), wf = 1 + waste / 100;
   for (const r of A.rooms) { const mine = A.ops.filter((o) => o.between.includes(r.k)), dw = mine.filter((o) => o.cls === 2).reduce((s, o) => s + o.m, 0), cut = mine.reduce((s, o) => s + o.m * (o.cls === 2 ? 2.1 : 1.2), 0), face = Math.max(0, r.perim * H - cut);
-    if (r.type === "Toilet") { q.wet += ((r.area + Math.max(0, r.perim - dw) * 2.1) * wf) / SQFT; q.paint += (Math.max(0, r.perim * (H - 2.1))) / SQFT; q.bath++; } else { q.floor += (r.area * wf) / SQFT; q.skirt += Math.max(0, r.perim - dw) / FT; q.paint += face / SQFT; } if (r.type !== "Balcony") q.ceil += r.area / SQFT; }
-  for (const o of A.ops) { if (o.kind === "open") continue; if (o.cls === 2) q.door++; else q.window += (o.m * (o.hh || 1.2)) / SQFT; } for (const f of fur.placed) { if (/robe/.test(f.key)) q.robe += (f.w * f.h) / SQFT; if (/counter/.test(f.key)) q.counter += f.w / FT; if (/^(down|pend|scon)$/.test(f.key)) q.light++; }
+    if (r.type === "Toilet") { q.wet += ((r.area + Math.max(0, r.perim - dw) * 2.1) * wf) / SQFT; q.paint += (Math.max(0, r.perim * (H - 2.1))) / SQFT; q.bath++; } else { q[floorJob(r.floor)] += (r.area * wf) / SQFT; if (!/Parking|Open shaft/.test(r.type)) { q.skirt += Math.max(0, r.perim - dw) / FT; q.paint += face / SQFT; } } if (!OUTER.test(r.type)) q.ceil += r.area / SQFT; }
+  for (const o of A.ops) { if (o.kind === "open") continue; if (o.cls === 2) q.door++; else q.window += (o.m * (o.hh || 1.2)) / SQFT; } for (const f of fur.placed) { if (/robe/.test(f.key)) q.robe += (f.w * f.h) / SQFT; if (/counter/.test(f.key)) q.counter += f.w / FT; if (f.key === "base") q.base += f.w / FT; if (/^(down|pend|scon)$/.test(f.key)) q.light++; }
   return q;
 }
+// Faint pen lines are only counted as walls when the clear ones don't already close the home into rooms.
+export function surest([a, b]) { const A = rooms(a, 2), big = A.list.reduce((s, r) => s + (r.n >= 150 ? r.n : 0), 0); let x0 = N, x1 = 0, y0 = N, y1 = 0; for (let i = 0; i < a.length; i++) if (a[i]) { const x = i % N, y = (i / N) | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return big > (x1 - x0) * (y1 - y0) * 0.5 ? a : b; }
