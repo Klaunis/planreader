@@ -1,6 +1,17 @@
 # What changed
 
 ## 30 December 2026
+- New: a drawing board. Draw with a finger or mouse and it becomes straight walls, then 3D
+- New: tap any cost to see its rooms, change the rate, compare brands, or write down a payment
+- New: a daybook with your budget, what is paid and what is left
+- New: type the builder's room sizes and see what doesn't add up, where, and how to fix it
+- Phones: the plan keeps the screen. One next step, one Add button, and the rest in a menu
+- Tap a window twice to pick its wall, and tap a room to rename it
+- Buttons to turn, slide and zoom the 3D
+- Studio says who it is for and what each tool does
+- Small boxes explain each step the first time, and "Show me around" brings them back
+- The start page shows how the room photo and the sketch work, moving
+- A new home rises out of its plan in 3D, and waiting shows what is being read
 - Phones get their own layout: camera first, tabs under the thumb, homes to swipe through, the total always in view, and files go to the share menu
 - The start page is a floor plan with real sizes, and copying a room from a photo or a sketch now has its own big room
 - Every page is drawn as rooms: tabs are doorways, steps are a staircase, sizes are dimension lines

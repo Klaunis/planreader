@@ -1,0 +1,31 @@
+// Small boxes that explain one thing at a time. They never block the app: you can carry on using it while one is open.
+const still = () => matchMedia("(prefers-reduced-motion:reduce)").matches, seen = () => { try { return JSON.parse(localStorage.getItem("planreader-guide")) || {}; } catch { return {}; } }, keep = (v) => { try { localStorage.setItem("planreader-guide", JSON.stringify(v)); } catch { /* fine without */ } };
+const small = () => innerWidth < 761, H = (s, a, b) => ({ s, a, b });
+export const TIPS = {
+  home: [H("", "Make your home in 3D", "You don't need to know any software. Here are three easy ways to begin."), H("[data-do=scan]", "Have a room?", "Stand in the middle and take one panorama, all the way round. The room comes back in 3D, with its furniture."), H("[data-do=hand]", "Have an idea?", "Draw it on paper, badly is fine. Take a photo and it becomes a proper plan."), H("[data-home]", "Just looking?", "Pick a ready Indian flat and play with it. You can't break anything.")],
+  design: [H("#cv", "This is your home from above", () => (small() ? "Tap a wall, then drag it. Undo is at the top if you don't like it." : "Drag any wall and the rooms follow. Press Ctrl+Z if you don't like it.")), H("#shh .nx, #side .now", "Follow the yellow step", "It always shows what to do next. This one works by itself when you press it."), H("[data-show='3d']", "See it in 3D", "Press 3D, then walk inside. You can move the furniture there too."), H("[data-tab=cost]", "Know the price", "Tiles, paint, doors and wardrobes are counted from your plan, at Indian rates.")],
+  board: [H("", "Draw like on paper", () => (small() ? "Use one finger to draw the outside of your home, like a box. I'll make it straight. Two fingers move and zoom. 1 square is 1 foot." : "Hold the mouse button and draw the outside of your home, like a box. I'll make it straight. 1 square is 1 foot."))],
+  studio: [H("", "This page is for 3D artists", "It helps people who make 3D pictures of homes for clients. Designing your own home? You can skip it, everything you need is in Design and Costs."), H(".jobs [data-z]", "Pick what you need", "Each box says what it does and when it helps. You can use one and leave the rest.")],
+  flat: [H("[data-say]", "Check the numbers", "Type the size the builder gave you. If it doesn't match, I'll show where the gap is and offer to fix it.")],
+  room: [H("#pn", "Pink numbers are the corners", "Drag one if it isn't on a real corner of the room. This matters most, because it decides the shape."), H(".fnd h3", "I found these things", "Untick what's wrong, or change its name. The numbers match the boxes on your photo."), H("[data-s=keep]", "Looks right?", "Press this, then finish. You'll be standing inside your room.")],
+  cost: [H("#tbar", "The total stays with you", "Tap any line to see which room it goes to, change its price or compare brands. This total follows."), H("main:not(:has(#tbar)) [data-rate]", "Got a real quote?", "Type your contractor's rate here and the total changes. Click a line's name to compare brands.")],
+};
+let box, ring, now = null, at = 0, T = 0;
+export const guiding = () => !!now;
+export function hush() { clearTimeout(T); box?.remove(); ring?.remove(); box = ring = now = null; }
+const find = (s) => (s ? [...document.querySelectorAll(s)].find((e) => e.getClientRects().length) : null);
+export function guide(name, again) { if (!again && (now === name || seen()[name] || seen().off)) return; hush(); now = name; at = 0; T = setTimeout(show, again ? 0 : 500); }
+function done() { const s = seen(); s[now] = 1; keep(s); hush(); }
+function show() {
+  const L = TIPS[now]; if (!L) return; while (at < L.length && L[at].s && !find(L[at].s)) at++; if (at >= L.length) return done(); const t = L[at], last = !L.slice(at + 1).some((q) => !q.s || find(q.s)); box?.remove(); ring?.remove(); ring = null;
+  box = document.createElement("div"); box.id = "tipbox"; box.className = t.s ? "" : "mid"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", t.a); const n = L.filter((q) => !q.s || find(q.s)).length;
+  box.innerHTML = `<b>${t.a}</b><p>${typeof t.b === "function" ? t.b() : t.b}</p><div>${n > 1 ? `<span class="dots" aria-label="Step ${at + 1} of ${L.length}">${L.map((_, i) => `<i class="${i === at ? "on" : ""}"></i>`).join("")}</span>` : ""}${last ? "" : `<button class="skip">Skip</button>`}<button class="btn">${last ? "Got it" : t.s ? "OK" : "Show me"}</button></div>`;
+  document.body.append(box); const e = find(t.s); if (e) { const r0 = e.getBoundingClientRect(); if (r0.top < 60 || r0.bottom > innerHeight - (small() ? 200 : 40)) if (r0.height < innerHeight * 0.7) e.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" }); ring = document.createElement("div"); ring.id = "tipring"; document.body.append(ring); follow(e, box); }
+  box.querySelector(".btn").onclick = () => { at++; at >= L.length ? done() : show(); }; const s = box.querySelector(".skip"); if (s) s.onclick = done; box.onkeydown = (k) => { if (k.key === "Escape") { k.stopPropagation(); done(); } }; box.querySelector(".btn").focus({ preventScroll: true });
+}
+// Stays beside the thing it talks about while the page scrolls or is drawn again.
+function follow(e, mine) {
+  if (box !== mine) return; if (!e.isConnected) { e = find(TIPS[now]?.[at]?.s); if (!e) return done(); } const r = e.getBoundingClientRect(), W = innerWidth, Hh = innerHeight, bw = box.offsetWidth, bh = box.offsetHeight, p = 5, big = r.height > Hh * 0.5; Object.assign(ring.style, { left: `${Math.max(0, r.left - p)}px`, top: `${Math.max(0, r.top - p)}px`, width: `${Math.min(W, r.width + p * 2)}px`, height: `${Math.min(Hh, r.height + p * 2)}px` });
+  let x, y; if (big) { x = r.left + r.width / 2 - bw / 2; y = r.top + r.height - bh - 24; } else if (r.bottom + bh + 18 < Hh - (small() ? 60 : 0)) { x = r.left + r.width / 2 - bw / 2; y = r.bottom + 14; } else if (r.top - bh - 14 > 4) { x = r.left + r.width / 2 - bw / 2; y = r.top - bh - 14; } else if (r.right + bw + 14 < W) { x = r.right + 14; y = r.top; } else { x = r.left - bw - 14; y = r.top; }
+  box.style.left = `${Math.max(8, Math.min(W - bw - 8, x))}px`; box.style.top = `${Math.max(8, Math.min(Hh - bh - 8, y))}px`; requestAnimationFrame(() => setTimeout(() => follow(e, mine), 60));
+}

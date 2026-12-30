@@ -10,6 +10,11 @@
 - **Copies the furniture from a drawing too,** by hand or printed: beds, sofas, dining sets, wardrobes, stairs, kitchen and bathroom fittings become real pieces in their places
 - **Scans a real home, room by room.** On a phone, stand in the middle of a room, aim at each floor corner and tap, then tap both sides of each door and window. Or give it a panorama from the middle of the room. It numbers the corners it finds, darkens the part where the photo starts repeating, and you pull the numbers right. Each wall has a letter, so you type a real length on the wall you measured. Rooms are joined at their doors into one rough plan
 - **Starts from an Indian home.** 23 flats and builder floors, from 1 RK to 4 BHK with a servant room, with pooja, utility and wash areas. 222 more layouts from an open collection are one click away
+- **Drawing board.** Draw with a finger or mouse. Wobbly lines become straight walls with real sizes, then a 3D home
+- **Room sizes you can check.** Type the builder's numbers and it shows which rooms don't add up, where, and which wall to move
+- **Costs you can open.** Every line shows its rooms, your rate, brands you're comparing, and what you've paid
+- **A budget daybook** of payments, saved with the plan
+- **Explains itself.** Small boxes the first time, and a "Show me around" button after that
 - **Speaks the way Indian homes are sold:** BHK, feet and inches, sq ft and gaj, lakh and crore, carpet, built-up and super built-up area with loading
 - **Right-click anywhere** (press and hold on a phone) to add a room, door, window or piece of furniture right there
 - **Click a room and the 3D goes there.** While walking, click the floor to move, or pick a room from the bar
