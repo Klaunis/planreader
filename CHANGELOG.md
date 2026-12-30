@@ -1,6 +1,7 @@
 # What changed
 
 ## 30 December 2026
+- Phones get their own layout: camera first, tabs under the thumb, homes to swipe through, the total always in view, and files go to the share menu
 - The start page is a floor plan with real sizes, and copying a room from a photo or a sketch now has its own big room
 - Every page is drawn as rooms: tabs are doorways, steps are a staircase, sizes are dimension lines
 - Phones and tablets: tabs fit on one line, costs are easy to read, and nothing runs off the screen

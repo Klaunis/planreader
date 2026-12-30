@@ -17,7 +17,7 @@
 <img src="docs/tour.jpg" alt="Copy a real room, sketch to plan, your own costs, check the area, for 3D artists, send it" width="100%">
 
 ## Works on a phone
-<img src="docs/phone.jpg" alt="Four phone screens: start, plan, 3D and cost" width="100%">
+<img src="docs/phone.jpg" alt="Four phone screens: start, 3D, costs and sending" width="100%">
 
 ## Who it's for
 <img src="docs/who.jpg" alt="Home owners, designers, 3D artists and architects" width="100%">
