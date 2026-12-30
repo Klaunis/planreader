@@ -1,6 +1,6 @@
 <a href="https://klaunis.github.io/planreader/"><img src="docs/cover.jpg" alt="PlanReader: be your own interior designer. From a floor plan, a sketch or a room photo to a 3D home and its price." width="100%"></a>
 
-<p align="center"><br><a href="https://klaunis.github.io/planreader/"><img src="docs/open.jpg" alt="Open PlanReader" height="52"></a>&nbsp;&nbsp;<a href="https://github.com/Klaunis/planreader/issues/new/choose"><img src="docs/broke.jpg" alt="Tell me what broke" height="52"></a><br><br><b>Free. Works offline. No account. Nothing you open leaves your device.</b></p>
+<p align="center"><br><a href="https://klaunis.github.io/planreader/"><img src="docs/open.jpg" alt="Open PlanReader" height="52"></a>&nbsp;&nbsp;<a href="https://github.com/Klaunis/planreader/issues/new/choose"><img src="docs/broke.jpg" alt="Tell me what broke" height="52"></a><br><br><b>Free. Works offline. No account. Nothing you open leaves your device.</b><br><br>Button showing an older version? <a href="https://raw.githack.com/Klaunis/planreader/main/index.html"><b>Open the latest one here</b></a>.</p>
 
 ## From floor plan to 3D to price
 <img src="docs/story.gif" alt="Five steps: draw it, it becomes a plan, see it in 3D, walk in, know the price" width="100%">
